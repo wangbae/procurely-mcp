@@ -37,6 +37,8 @@ https://mcp.wangbae.com/procurely
 
 설정 → 앱과 커넥터 → 고급 설정에서 개발자 모드를 켜고 커넥터를 만듭니다(유료 요금제). 이름은 `procurely`, 주소를 넣고 인증은 OAuth 를 고르면 왕배 로그인 화면이 열립니다.
 
+`openai-plugin/` 폴더는 ChatGPT 앱 목록 신청 꾸러미(plugin.json·mcp.json·로고)입니다. 신청할 때는 이 폴더 안의 파일을 ZIP 맨 위에 두고 묶습니다.
+
 ### Claude Code
 
 플러그인으로 설치합니다.

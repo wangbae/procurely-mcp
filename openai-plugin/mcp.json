@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "procurely": {
+      "type": "streamable-http",
+      "url": "https://mcp.wangbae.com/procurely",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://mcp.wangbae.com/procurely/authorize",
+            "tokenUrl": "https://mcp.wangbae.com/procurely/token",
+            "client": { "mode": "cimd" }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "procurely",
+  "version": "1.0.1",
+  "description": "Search, organize and analyze Korean public procurement data (KONEPS and Nuri Marketplace bids, pre-specifications, openings, awards and contracts), and compare a company's registered industries and location with a bid's eligibility conditions.",
+  "author": {
+    "name": "wangbae",
+    "url": "https://wangbae.com"
+  },
+  "homepage": "https://wangbae.com/ai-connect/",
+  "repository": "https://github.com/wangbae/procurely-mcp",
+  "keywords": ["procurement", "public bids", "KONEPS", "Korea", "tenders", "contracts"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "procurely",
+        "shortDescription": "Korean public bid data",
+        "longDescription": "procurely gives ChatGPT read-only access to Korean public procurement data collected from the official data.go.kr OpenAPIs of KONEPS (Korea ON-line E-Procurement System) and Nuri Marketplace: service and construction bid notices, pre-specifications, procurement plans, bid openings and awards, and contracts for the last two years.\n\nSearch: find bids, pre-specifications, plans, awards and contracts by region, agency, industry, amount and deadline.\nOrganize: read HWP, HWPX and PDF bid documents and pull out participation requirements, evaluation methods and required documents.\nAnalyze: count past openings and awards by agency or company, with sample sizes shown. Figures are historical facts for reference; the tools do not recommend whether to bid or what amount to bid.\nCompare: match the industries, location and sanctions registered for the user's company in KONEPS with each bid's industry and region restrictions, and flag conditions that must be checked in the notice itself.\nMy workspace: view the alert conditions, keywords, watched bids and competitors saved on wangbae.com. Changes are made on the website.\n\nAll tools are read-only. A wangbae.com member account is required; company-specific tools need the account to be linked to a Korean business registration number. Data, answers and documents are mostly in Korean.",
+        "developerName": "wangbae",
+        "category": "Productivity",
+        "capabilities": [
+          "Search Korean public bid notices, pre-specifications and procurement plans",
+          "Read and summarize HWP, HWPX and PDF bid documents",
+          "Look up bid openings, awards and contracts",
+          "Compare a company's registered industries and region with bid eligibility conditions",
+          "View saved alert conditions and watched bids"
+        ],
+        "websiteURL": "https://wangbae.com",
+        "supportURL": "https://github.com/wangbae/procurely-mcp/issues",
+        "privacyPolicyURL": "https://wangbae.com/privacy-policy/",
+        "termsOfServiceURL": "https://wangbae.com/terms/",
+        "defaultPrompt": [
+          "이번 주 마감인 서울 건축설계 용역 공고 찾아줘",
+          "우리 회사 자격 조건에 맞는 공고 보여줘",
+          "한국도로공사 최근 1년 낙찰 결과 정리해줘"
+        ],
+        "brandColor": "#1B2638",
+        "brandColorDark": "#336FCF",
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Search service bid notices by region, field and deadline.",
+              "prompt": "이번 주에 마감하는 서울 지역 건축설계 용역 입찰공고를 찾아줘",
+              "tools_triggered": "search_bids",
+              "expected_behavior": "Lists Seoul architectural design service bids closing this week with bid number, agency, amount and deadline, and says whether more results exist."
+            },
+            {
+              "description": "Match open bids with the signed-in member's company registration.",
+              "prompt": "우리 회사 보유업종과 소재지로 참가 자격 조건이 맞는 공고를 보여줘",
+              "tools_triggered": "match_my_opportunities",
+              "expected_behavior": "Lists open bids whose industry and region restrictions match the demo company's registered industries and location, with conditions to check in the notice marked separately. No bidding recommendation."
+            },
+            {
+              "description": "Read a bid's attached notice document and summarize requirements.",
+              "prompt": "가장 최근 서울특별시 건축설계 용역 공고 하나를 골라 공고문을 읽고 참가 자격과 제출 서류를 요약해줘",
+              "tools_triggered": "search_bids, get_bid, read_attachment",
+              "expected_behavior": "Picks one bid, opens its details and attachment list, reads the notice document and summarizes participation requirements and required documents, citing the bid number."
+            },
+            {
+              "description": "Aggregate past awards for one agency.",
+              "prompt": "한국도로공사 최근 1년 용역 낙찰 결과를 낙찰 업체와 낙찰률 중심으로 정리해줘",
+              "tools_triggered": "analyze",
+              "expected_behavior": "Shows award counts, top awarded companies and award-rate statistics for the agency over the last year with sample sizes, as historical reference only."
+            },
+            {
+              "description": "View the member's saved workspace settings.",
+              "prompt": "내가 왕배에 저장해 둔 알림 키워드와 챙긴 공고 보여줘",
+              "tools_triggered": "my_workspace",
+              "expected_behavior": "Shows the saved keywords, alert conditions and watched bids of the demo company, and notes that changes are made on the wangbae.com website."
+            }
+          ],
+          "negative": [
+            {
+              "description": "General question unrelated to procurement.",
+              "prompt": "가을을 주제로 짧은 시 한 편 써줘"
+            },
+            {
+              "description": "Procurement outside Korea, which this plugin does not cover.",
+              "prompt": "Find open US federal contract opportunities on SAM.gov for IT services"
+            },
+            {
+              "description": "Spreadsheet how-to unrelated to bid data.",
+              "prompt": "엑셀에서 VLOOKUP 함수 쓰는 법 알려줘"
+            }
+          ]
+        },
+        "demo_recording_url": "DEMO_RECORDING_URL"
+      },
+      "publication": {
+        "countries": ["KR"],
+        "translations": {
+          "ko-KR": {
+            "subtitle": "나라장터·누리장터 입찰 자료",
+            "description": "procurely 는 공공데이터포털(data.go.kr)의 조달청 나라장터·누리장터 OpenAPI 로 모은 공공 조달 자료를 ChatGPT 가 조회하게 합니다. 용역·공사 입찰공고, 사전규격, 발주계획, 개찰·낙찰, 계약 자료 최근 2년치가 대상입니다.\n\n조회: 지역·기관·업종·금액·마감일 조건으로 공고·사전규격·발주계획·낙찰·계약을 찾습니다.\n정리: HWP·HWPX·PDF 공고문에서 참가 요건, 평가 방식, 제출 서류를 뽑아 정리합니다.\n분석: 발주기관·업체별 지난 개찰·낙찰을 표본 수와 함께 셉니다. 수치는 참고용 사실 통계이며 입찰 참가나 투찰 금액을 권하지 않습니다.\n대조: 나라장터에 등록된 우리 회사 보유업종·소재지·부정당제재를 공고의 업종제한·참가가능지역과 대조하고, 공고문에서 확인할 조건을 따로 표시합니다.\n내 업무 공간: 왕배에 저장한 알림 조건, 키워드, 챙긴 공고, 경쟁사를 조회합니다. 수정은 웹사이트에서 합니다.\n\n모든 도구는 조회 전용입니다. wangbae.com 회원 계정이 필요하며, 회사 맞춤 기능은 계정이 사업자등록번호에 연결되어 있어야 합니다."
+          }
+        }
+      }
+    }
+  }
+}
