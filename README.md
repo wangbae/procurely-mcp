@@ -5,7 +5,7 @@
 procurely 는 왕배가 운영하는 원격 MCP 서버입니다. 나라장터·누리장터의 용역·공사 공고, 사전규격, 발주계획, 개찰·낙찰, 계약 자료를 전국에서 모아 최근 2년치를 저장해 두고, AI 앱이 이 자료를 바로 조회하게 합니다. 공공데이터포털 인증키는 필요 없습니다.
 
 ```
-https://wangbae.com/procurely
+https://mcp.wangbae.com/procurely
 ```
 
 이 저장소에는 서버 코드가 없습니다. AI 앱에 procurely 를 연결하는 설정 파일과 안내만 있습니다.
@@ -30,7 +30,7 @@ https://wangbae.com/procurely
 ### claude.ai (웹·데스크톱·휴대폰)
 
 1. 설정 → 커넥터 → 「사용자 지정 커넥터 추가」
-2. 이름은 `procurely`, 주소는 `https://wangbae.com/procurely`
+2. 이름은 `procurely`, 주소는 `https://mcp.wangbae.com/procurely`
 3. 「연결」을 누르면 왕배 로그인 화면이 열립니다. 로그인한 뒤 「허용」을 누릅니다.
 
 ### ChatGPT
@@ -49,7 +49,7 @@ https://wangbae.com/procurely
 처음 도구를 부를 때 `/mcp` 에서 왕배 로그인으로 연결합니다. 명령 한 줄로 더해도 됩니다.
 
 ```
-claude mcp add --transport http procurely https://wangbae.com/procurely
+claude mcp add --transport http procurely https://mcp.wangbae.com/procurely
 ```
 
 회원 화면에서 발급한 접속 키를 쓰려면 `--header "Authorization: Bearer <발급받은 키>"` 를 붙입니다.
@@ -60,6 +60,15 @@ claude mcp add --transport http procurely https://wangbae.com/procurely
 gemini extensions install https://github.com/wangbae/procurely-mcp
 ```
 
+### Codex CLI
+
+```
+codex mcp add procurely --url https://mcp.wangbae.com/procurely
+codex mcp login procurely
+```
+
+두 번째 명령이 여는 창에서 왕배에 로그인하고 「허용」을 누릅니다. 설정은 `~/.codex/config.toml` 의 `[mcp_servers.procurely]` 에 남습니다.
+
 ### Cursor · VS Code · 그 밖의 앱
 
 원격(Streamable HTTP) MCP 를 지원하는 앱이면 같은 주소로 연결합니다. Cursor 는 `~/.cursor/mcp.json` 에:
@@ -67,7 +76,7 @@ gemini extensions install https://github.com/wangbae/procurely-mcp
 ```json
 {
   "mcpServers": {
-    "procurely": { "url": "https://wangbae.com/procurely" }
+    "procurely": { "url": "https://mcp.wangbae.com/procurely" }
   }
 }
 ```
@@ -77,7 +86,7 @@ VS Code 는 `.vscode/mcp.json` 에:
 ```json
 {
   "servers": {
-    "procurely": { "type": "http", "url": "https://wangbae.com/procurely" }
+    "procurely": { "type": "http", "url": "https://mcp.wangbae.com/procurely" }
   }
 }
 ```

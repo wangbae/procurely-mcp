@@ -3,7 +3,7 @@
   "version": "1.0.1",
   "mcpServers": {
     "procurely": {
-      "httpUrl": "https://wangbae.com/procurely"
+      "httpUrl": "https://mcp.wangbae.com/procurely"
     }
   }
 }
