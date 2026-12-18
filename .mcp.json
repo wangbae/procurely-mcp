@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "procurely": {
+      "type": "http",
+      "url": "https://wangbae.com/procurely"
+    }
+  }
+}

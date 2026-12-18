@@ -1,0 +1,22 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "wangbae",
+  "description": "왕배(wangbae.com) Claude Code 플러그인",
+  "owner": {
+    "name": "왕배"
+  },
+  "plugins": [
+    {
+      "name": "procurely",
+      "displayName": "왕배 procurely — 나라장터 입찰 MCP",
+      "description": "나라장터·누리장터 용역·공사 입찰 자료를 조회하고 우리 회사 참가 자격 조건을 대조합니다.",
+      "version": "1.0.1",
+      "author": {
+        "name": "왕배"
+      },
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/wangbae/procurely-mcp"
+    }
+  ]
+}
