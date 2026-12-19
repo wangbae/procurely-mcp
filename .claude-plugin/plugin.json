@@ -1,8 +1,8 @@
 {
   "name": "procurely",
   "displayName": "왕배 procurely — 나라장터 입찰 MCP",
-  "description": "나라장터·누리장터 용역·공사 공고·사전규격·발주계획·개찰·낙찰·계약 자료를 조회하고, 나라장터 등록 정보로 우리 회사 참가 자격 조건을 대조합니다.",
-  "version": "1.0.1",
+  "description": "나라장터·누리장터 공고·사전규격·발주계획·개찰·낙찰·계약 자료를 조회·정리·분석·대조합니다.",
+  "version": "1.0.2",
   "author": {
     "name": "왕배",
     "url": "https://wangbae.com"

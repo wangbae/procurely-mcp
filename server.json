@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.wangbae/procurely",
-  "title": "왕배 procurely — 나라장터 입찰 MCP",
-  "description": "Korean public procurement (Narajangteo/G2B): bids, pre-specs, awards, contracts, eligibility checks.",
-  "version": "1.0.1",
+  "title": "wangbae.com procurely",
+  "description": "나라장터·누리장터 입찰공고·사전규격·개찰·낙찰·계약 자료를 조회·정리·분석·대조합니다.",
+  "version": "1.0.2",
   "websiteUrl": "https://wangbae.com/ai-connect/",
   "repository": {
     "url": "https://github.com/wangbae/procurely-mcp",

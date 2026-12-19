@@ -1,6 +1,6 @@
 {
   "name": "procurely",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "mcpServers": {
     "procurely": {
       "httpUrl": "https://mcp.wangbae.com/procurely"
