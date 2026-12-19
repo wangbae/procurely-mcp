@@ -28,9 +28,15 @@ https://mcp.wangbae.com/procurely
 
 ### claude.ai (웹·데스크톱·휴대폰)
 
+Claude 커넥터 목록의 [procurely](https://claude.ai/directory/connectors/wangbae-procurely) 에서 「연결」을 누르면 왕배 로그인 화면이 열립니다. 로그인한 뒤 「허용」을 누릅니다.
+
+목록에서 찾을 수 없으면 사용자 지정 커넥터로 더합니다.
+
 1. 설정 → 커넥터 → 「사용자 지정 커넥터 추가」
 2. 이름은 `procurely`, 주소는 `https://mcp.wangbae.com/procurely`
 3. 「연결」을 누르면 왕배 로그인 화면이 열립니다. 로그인한 뒤 「허용」을 누릅니다.
+
+커넥터(MCP)를 쓸 수 있는지와 개수는 각 AI 회사의 요금제에 따라 다르며, 바뀔 수 있습니다.
 
 ### ChatGPT
 
@@ -52,6 +58,8 @@ https://mcp.wangbae.com/procurely
 ```
 claude mcp add --transport http procurely https://mcp.wangbae.com/procurely
 ```
+
+Claude 계정으로 로그인한 Claude Code 에는 claude.ai 에서 연결한 procurely 가 함께 보이므로 따로 더하지 않아도 됩니다.
 
 회원 화면에서 발급한 접속 키를 쓰려면 `--header "Authorization: Bearer <발급받은 키>"` 를 붙입니다.
 
