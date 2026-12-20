@@ -151,3 +151,7 @@ VS Code 는 `.vscode/mcp.json` 에:
 ## 문의
 
 [이슈](https://github.com/wangbae/procurely-mcp/issues)에 남겨 주세요.
+
+## 라이선스
+
+이 저장소의 설정 파일과 문서는 [MIT 라이선스](LICENSE)를 따릅니다. procurely 서버와 그 소스 코드, 서버가 제공하는 자료에는 적용되지 않으며, 왕배 이름과 로고에 대한 권리도 주지 않습니다.
