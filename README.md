@@ -73,7 +73,7 @@ gemini extensions install https://github.com/wangbae/procurely-mcp
 
 ```
 codex mcp add procurely --url https://mcp.wangbae.com/procurely
-codex mcp login procurely --oauth-client-registration dcr
+codex mcp login procurely
 ```
 
 두 번째 명령이 여는 창에서 왕배에 로그인하고 「허용」을 누릅니다. 설정은 `~/.codex/config.toml` 의 `[mcp_servers.procurely]` 에 남습니다.
