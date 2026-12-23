@@ -119,25 +119,20 @@ VS Code 는 `.vscode/mcp.json` 에:
 
 | 도구 | 하는 일 |
 |---|---|
-| `search_bids` · `get_bid` | 입찰공고 검색 · 상세(업종제한·참가가능지역·첨부·연결된 낙찰·계약) |
-| `read_attachment` | 공고 첨부 읽기 |
-| `search_prespecs` · `get_prespec` · `read_prespec_attachment` | 사전규격 검색 · 상세 · 첨부 읽기 |
+| `search_bids` | 입찰공고 검색 |
+| `search_prespecs` | 사전규격 검색 |
 | `search_order_plans` | 발주계획 검색 |
-| `search_awards` · `get_award` | 개찰·낙찰 결과 검색 · 상세 |
-| `search_bidders` | 업체 투찰 이력 검색 |
-| `search_contracts` · `get_contract` | 계약 검색 · 상세 |
-| `get_company` · `search_company` | 업체 정보 조회 · 업체 찾기 |
-| `search_institution` | 수요기관 찾기 |
-| `get_industry_rule` | 업종 근거 법규 조회 |
+| `search_awards` | 개찰·낙찰 결과 검색, 업체 투찰 이력(`bidder`) |
+| `search_contracts` | 계약 검색 |
+| `get` | 공고·사전규격·계약 상세(`include` 로 낙찰·투찰자 전체·계약·변경 이력·공고 종합 분석을 붙임) |
+| `read_attachment` | 공고·사전규격 첨부 읽기 |
+| `find` | 업체 찾기·업체 등록 정보(사업자번호), 수요기관 찾기 |
 | `analyze` | 입찰 통계 분석 |
-| `analyze_bid_opportunity` | 공고 종합 분석(자격·첨부·비슷한 공고 통계) |
-| `match_my_opportunities` | 우리 회사 조건에 맞는 공고 찾기 |
-| `my_bids` | 우리 회사 자격 조건 일치 공고 |
 | `check_eligibility` | 참가 자격 조건 대조 |
+| `my_bids` | 우리 회사 자격 조건 일치 공고(알림 메일과 같은 목록, 우선순위 목록 `view=ranked`) |
 | `my_report` | 우리 회사 실적·경쟁사 보고서 |
-| `recommend_prefs` | 알림 조건 후보 |
-| `my_workspace` | 내 업무 공간 보기 |
-| `lookup_procurement_rule` | 조달 법령·기준 찾기 |
+| `my_workspace` | 내 업무 공간 보기(알림 조건 후보 `recommend=true`) |
+| `rules` | 조달 법령·기준 찾기, 업종 근거 법규 |
 | `help` | 왕배 사용 안내 |
 
 ## 개인정보
