@@ -2,6 +2,11 @@
 
 판 번호는 `server.json` 의 `version` 과 같습니다.
 
+## 판 번호를 올리지 않은 변경 (2026-12-24)
+
+- 도구에 없는 인자 이름을 넣으면 무시하지 않고 오류로 알려 줍니다.
+- README 에 전체 집계(`summary`·`group_by`·`segments`), 발주한 기관의 소재지 조건(`inst_region`), 질문 틀(프롬프트)을 적었습니다.
+
 ## 판 번호를 올리지 않은 변경 (2026-12-23)
 
 - 회원 도구를 26개에서 15개로 합쳤습니다. 상세는 `get`(공고·사전규격·계약, 낙찰·투찰자·공고 종합 분석은 `include`), 첨부는 `read_attachment`, 업체·수요기관은 `find`, 법령·업종 근거 법규는 `rules`, 업체 투찰 이력은 `search_awards` 의 `bidder`, 우선순위 목록은 `my_bids` 의 `view=ranked`, 알림 조건 후보는 `my_workspace` 의 `recommend=true` 로 봅니다. 옛 도구 이름(`get_bid`·`get_prespec`·`get_award`·`get_contract`·`read_prespec_attachment`·`analyze_bid_opportunity`·`get_company`·`search_company`·`search_institution`·`get_industry_rule`·`lookup_procurement_rule`·`search_bidders`·`match_my_opportunities`·`recommend_prefs`)은 없어졌습니다.
